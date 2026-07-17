@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "flash-direct",
+      "type": "shell",
+      "command": "D:\\develop\\MCU\\ADI\\Tools\\openocd\\bin\\openocd.exe -s D:\\develop\\MCU\\ADI\\Tools\\openocd\\share\\openocd\\scripts -f interface/cmsis-dap.cfg -f target/max78000.cfg -c \"init; reset halt; program E:\\code\\adi\\max78000_i2c\\m4\\build\\m4.elf verify reset exit\"",
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}

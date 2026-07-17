@@ -1,0 +1,61 @@
+{
+  "configurations": [
+    {
+      "name": "CFS: Debug with GDB and OpenOCD (ARM Embedded)",
+      "executable": "E:/code/adi/max78000_i2c/m4/build/m4.elf",
+      "cwd": "E:/code/adi/max78000_i2c/m4/build",
+      "request": "launch",
+      "type": "cortex-debug",
+      "runToEntryPoint": "main",
+      "servertype": "openocd",
+      "serverpath": "D:/develop/MCU/ADI/Tools/openocd/bin/openocd.exe",
+      "windows": {
+        "gdbPath": "D:/develop/MCU/ADI/Tools/gcc/arm-none-eabi/bin/arm-none-eabi-gdb.exe"
+      },
+      "svdPath": "D:/develop/MCU/ADI/SDK/MAX/Libraries/CMSIS/Device/Maxim/MAX78000/Include/max78000.svd",
+      "searchDir": [
+        "D:/develop/MCU/ADI/Tools/openocd/share/openocd/scripts"
+      ],
+      "configFiles": [
+        "interface/cmsis-dap.cfg",
+        "target/max78000.cfg"
+      ],
+      "gdbTarget": "localhost:3333",
+      "preLaunchCommands": [
+        "set logging overwrite on",
+        "set logging file debug-arm.log",
+        "set logging on",
+        "tbreak abort",
+        "tbreak _exit",
+        "set remotetimeout 60"
+      ],
+      "preLaunchTask": "build"
+    },
+    {
+      "name": "CFS: Debug with JlinkGDBServer and JLink (ARM Embedded)",
+      "executable": "E:/code/adi/max78000_i2c/m4/build/m4.elf",
+      "cwd": "E:/code/adi/max78000_i2c/m4/build",
+      "request": "launch",
+      "type": "cortex-debug",
+      "runToEntryPoint": "main",
+      "servertype": "jlink",
+      "windows": {
+        "serverpath": "JLinkGDBServerCL.exe",
+        "gdbPath": "D:/develop/MCU/ADI/Tools/gcc/arm-none-eabi/bin/arm-none-eabi-gdb.exe"
+      },
+      "device": "MAX78000",
+      "interface": "swd",
+      "svdPath": "D:/develop/MCU/ADI/SDK/MAX/Libraries/CMSIS/Device/Maxim/MAX78000/Include/max78000.svd",
+      "gdbTarget": "localhost:2331",
+      "preLaunchCommands": [
+        "set logging overwrite on",
+        "set logging file debug-arm.log",
+        "set logging on",
+        "tbreak abort",
+        "tbreak _exit",
+        "set remotetimeout 60"
+      ],
+      "preLaunchTask": "build"
+    }
+  ]
+}
